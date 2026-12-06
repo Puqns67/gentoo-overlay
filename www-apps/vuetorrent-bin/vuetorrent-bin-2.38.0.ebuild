@@ -3,7 +3,7 @@
 
 EAPI=8
 
-COMMIT="17a04b12c0f1d681faceea78259f219a368845db"
+COMMIT="0fd692cc7a36dd9b6f70c197fdc1b4c443d1bd46"
 
 DESCRIPTION="The sleekest looking WEBUI for qBittorrent made with Vuejs!"
 HOMEPAGE="https://github.com/VueTorrent/VueTorrent"
@@ -18,6 +18,6 @@ KEYWORDS="~amd64 ~arm64 ~riscv"
 RESTRICT="mirror"
 
 src_install() {
-	insinto "/usr/share/${PN%-bin}"
+	insinto /usr/share/vuetorrent
 	doins -r *
 }
