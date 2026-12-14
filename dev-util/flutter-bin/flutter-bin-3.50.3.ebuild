@@ -89,3 +89,12 @@ src_install() {
 pkg_postinst() {
 	setfacl --modify=default:group::rwx /opt/flutter/bin/cache/{artifacts,downloads}
 }
+
+pkg_postrm() {
+	if [[ -z "${REPLACED_BY_VERSION}" ]]; then
+		ewarn "The ${EPREFIX}/opt/flutter directory may contain leftover files"
+		ewarn "(e.g. cached artifacts). If you no longer need Flutter, you may"
+		ewarn "remove it manually:"
+		ewarn "	rm -rf ${EPREFIX}/opt/flutter"
+	fi
+}
