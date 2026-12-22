@@ -3,7 +3,7 @@
 
 EAPI=8
 
-COMMIT="57595b7fac030c25ed283bf33069154e3a09cc9a"
+COMMIT="a876507f307b87582eb6a3f6eee6fdb76089cec4"
 
 DESCRIPTION="The sleekest looking WEBUI for qBittorrent made with Vuejs!"
 HOMEPAGE="https://github.com/VueTorrent/VueTorrent"
