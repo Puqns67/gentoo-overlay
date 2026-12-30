@@ -1,0 +1,24 @@
+--- a/cmake/deps_ncnn.cmake
++++ b/cmake/deps_ncnn.cmake
+@@ -7,9 +7,10 @@
+ if(USE_SYSTEM_NCNN)
+     # ncnn with Vulkan needs glslang/SPIRV targets to be available.
+     find_package(Threads)
+-    find_package(SPIRV-Tools QUIET)
+-    find_package(SPIRV-Tools-opt QUIET)
+-    find_package(glslang QUIET)
++    if(LITEOCR_ENABLE_VULKAN)
++    find_package(SPIRV-Tools REQUIRED)
++    find_package(SPIRV-Tools-opt REQUIRED)
++    find_package(glslang REQUIRED)
+ 
+     if(glslang_FOUND)
+         if(NOT TARGET glslang AND TARGET glslang::glslang)
+@@ -48,6 +49,7 @@
+         endif()
+         set(USE_SYSTEM_NCNN OFF)
+     endif()
++    endif()
+ endif()
+ 
+ if(USE_SYSTEM_NCNN)

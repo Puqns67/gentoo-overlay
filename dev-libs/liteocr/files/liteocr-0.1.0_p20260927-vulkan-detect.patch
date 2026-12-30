@@ -1,0 +1,15 @@
+--- a/cmake/deps_ncnn.cmake
++++ b/cmake/deps_ncnn.cmake
+@@ -66,6 +66,12 @@
+                 endif()
+             endforeach()
+         endif()
++        # Installed ncnn configs declare the Vulkan build option through the
++        # NCNN_VULKAN variable (set by ncnnConfig.cmake) instead of via
++        # interface compile definitions.
++        if(NOT _ncnn_has_vulkan AND NCNN_VULKAN)
++            set(_ncnn_has_vulkan ON)
++        endif()
+         if(NOT _ncnn_has_vulkan)
+             message(WARNING "LITEOCR_ENABLE_VULKAN=ON but system ncnn does not appear to be built with Vulkan (NCNN_VULKAN not found in INTERFACE_COMPILE_DEFINITIONS). Falling back to bundled ncnn.")
+             set(USE_SYSTEM_NCNN OFF)

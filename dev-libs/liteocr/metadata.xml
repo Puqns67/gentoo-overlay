@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>me@puqns67.icu</email>
+		<name>Puqns67</name>
+	</maintainer>
+	<use>
+		<flag name="vulkan">Enable ncnn Vulkan GPU acceleration</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">futz12/LiteOCR</remote-id>
+	</upstream>
+</pkgmetadata>
