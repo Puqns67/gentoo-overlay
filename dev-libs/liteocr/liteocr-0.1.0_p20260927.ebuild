@@ -32,6 +32,7 @@ BDEPEND="
 PATCHES=(
 	"${FILESDIR}/${PN}-0.1.0_p20260927-glslang-only-for-vulkan.patch"
 	"${FILESDIR}/${PN}-0.1.0_p20260927-vulkan-detect.patch"
+	"${FILESDIR}/${PN}-0.1.0_p20260927-cmake-config.patch"
 )
 
 src_configure() {

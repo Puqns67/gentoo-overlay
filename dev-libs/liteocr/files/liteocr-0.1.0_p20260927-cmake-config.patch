@@ -1,0 +1,65 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -70,8 +70,10 @@
+         OUTPUT_NAME liteocr
+         POSITION_INDEPENDENT_CODE ON
+         WINDOWS_EXPORT_ALL_SYMBOLS ON
++        EXPORT_NAME LiteOCR
+     )
+     install(TARGETS LiteOCRShared
++        EXPORT LiteOCRTargets
+         RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+         LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+         ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+@@ -111,10 +113,37 @@
+ 
+ # Install rules.
+ if(NOT LITEOCR_BUILD_SHARED)
+     install(TARGETS LiteOCR
++        EXPORT LiteOCRTargets
+         ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+     )
+ endif()
+ install(FILES include/liteocr.h
+     DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+ )
++
++# CMake package config so consumers can find_package(LiteOCR) and link the
++# imported target LiteOCR::LiteOCR. The exported targets reference the
++# imported ncnn target in their link interface, so ncnn's config must be
++# loaded first (ncnn is a hard dependency of LiteOCR).
++include(CMakePackageConfigHelpers)
++install(EXPORT LiteOCRTargets
++    NAMESPACE LiteOCR::
++    FILE LiteOCRTargets.cmake
++    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/LiteOCR
++)
++configure_package_config_file(
++    ${CMAKE_CURRENT_SOURCE_DIR}/cmake/LiteOCRConfig.cmake.in
++    ${CMAKE_CURRENT_BINARY_DIR}/LiteOCRConfig.cmake
++    INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/LiteOCR
++)
++write_basic_package_version_file(
++    ${CMAKE_CURRENT_BINARY_DIR}/LiteOCRConfigVersion.cmake
++    VERSION 0.1.0
++    COMPATIBILITY SameMajorVersion
++)
++install(FILES
++    ${CMAKE_CURRENT_BINARY_DIR}/LiteOCRConfig.cmake
++    ${CMAKE_CURRENT_BINARY_DIR}/LiteOCRConfigVersion.cmake
++    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/LiteOCR
++)
+--- /dev/null
++++ b/cmake/LiteOCRConfig.cmake.in
+@@ -0,0 +1,11 @@
++@PACKAGE_INIT@
++
++include(CMakeFindDependencyMacro)
++
++# The exported targets reference the imported ncnn target in their link
++# interface, so ncnn's config must be found first.
++find_dependency(ncnn)
++
++include("${CMAKE_CURRENT_LIST_DIR}/LiteOCRTargets.cmake")
++
++check_required_components(LiteOCR)
