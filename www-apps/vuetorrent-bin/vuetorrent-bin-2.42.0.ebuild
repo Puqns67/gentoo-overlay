@@ -1,9 +1,9 @@
-# Copyright 2024-2026 Gentoo Authors
+# Copyright 2024-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
-COMMIT="a9016bae587801dc35e116d0089ced41f7da4085"
+COMMIT="67f4cf8d0f701f1f96b9a02a4d87369a3dec8893"
 
 DESCRIPTION="The sleekest looking WEBUI for qBittorrent made with Vuejs!"
 HOMEPAGE="https://github.com/VueTorrent/VueTorrent"
